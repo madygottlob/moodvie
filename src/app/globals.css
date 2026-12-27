@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  --font-serif: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --store-yellow: #ffd000;
+  --store-yellow-deep: #f0b800;
+  --store-blue: #0e2e85;
+  --store-navy: #09173d;
+  --store-carpet-teal: #1d5575;
+  --store-carpet-blue: #163b6b;
+  --store-cream: #f5f0e1;
+  --store-paper: #faf7ee;
+  --store-shelf: #1c1917;
+  --store-sticker-red: #e84227;
+  --store-crt-purple: #36347a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--store-carpet-blue);
+}
+
+/* Warm speckled blue-teal Blockbuster store carpet + overhead fluorescent glow */
+.store-carpet-bg {
+  background:
+    radial-gradient(rgba(255, 248, 220, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(9, 23, 61, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 242, 194, 0.14) 0%, transparent 24%),
+    linear-gradient(135deg, #1a5473 0%, #153c6e 52%, #194c70 100%);
+  background-size: 14px 14px, 9px 9px, 100% 100%, 100% 100%;
+  background-position: 0 0, 4px 5px, 0 0, 0 0;
+}
+
+/* Gentle 2000s digicam warmth + faint CRT scanline texture */
+.vhs-warmth-overlay {
+  background:
+    linear-gradient(180deg, rgba(255, 228, 160, 0.045) 0%, rgba(255, 212, 140, 0.02) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 14, 4, 0.022) 0px,
+      rgba(20, 14, 4, 0.022) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Physical dark video-store shelving unit */
+.shelf-rack {
+  background: linear-gradient(180deg, #1b2848 0%, #131c35 100%);
+  border: 3px solid #09173d;
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 #071333;
+}
+
+/* Classic white/cream plastic Blockbuster aisle sign */
+.aisle-plaque {
+  background: #f5f0e1;
+  color: #0e2e85;
+  border: 2px solid #09173d;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #071333;
+}
+
+/* Matte-black wooden Blockbuster Video shelving gondola */
+.blockbuster-gondola {
+  background: linear-gradient(180deg, #1b1715 0%, #110f0d 100%);
+  border: 3px solid #090807;
+  border-radius: 3px;
+  box-shadow:
+    0 14px 28px rgba(4, 10, 24, 0.55),
+    6px 6px 0 #071333;
+}
+
+/* Chunky cream horizontal-slatted end-cap panel (matches store shelving side panels) */
+.slatwall-trim {
+  background-color: #efe9d8;
+  background-image: repeating-linear-gradient(
+    180deg,
+    #efe9d8 0px,
+    #efe9d8 9px,
+    #beb59e 9px,
+    #beb59e 11px
+  );
+  box-shadow: inset 4px 0 6px rgba(0, 0, 0, 0.22);
+}
+
+/* Warm manila / cream physical index card */
+.paper-card {
+  background: #f7f2e4;
+  color: #0a1e52;
+  border: 2px solid #09173d;
+  border-radius: 5px;
+  box-shadow: 4px 4px 0 #071333;
+}
+
+/* Printed thermal checkout receipt paper */
+.receipt-paper {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      #faf7ee 0px,
+      #faf7ee 22px,
+      #f2ecdb 22px,
+      #f2ecdb 23px
+    );
+  color: #161412;
+  border: 2px dashed #09173d;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #071333;
+}
+
+/* Chunky 3D-beveled 1999 yellow rental button */
+.kiosk-btn-yellow {
+  background: linear-gradient(180deg, #ffe04d 0%, #ffd000 55%, #f0b800 100%);
+  color: #09173d;
+  border: 2px solid #09173d;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    4px 4px 0 #09173d;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.kiosk-btn-yellow:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.kiosk-btn-yellow:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    2px 2px 0 #09173d;
+}
+
+/* Chunky beveled royal blue secondary button */
+.kiosk-btn-blue {
+  background: linear-gradient(180deg, #1b44ad 0%, #0e2e85 100%);
+  color: #fffdf5;
+  border: 2px solid #09173d;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    3px 3px 0 #071333;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
+}
+
+.kiosk-btn-blue:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2452c7 0%, #143aa0 100%);
+}
+
+.kiosk-btn-blue:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #071333;
+}
+
+/* Bright red-orange 99¢-style store sticker */
+.price-sticker {
+  background: #e84227;
+  color: #fffdf5;
+  border: 2px solid #fffdf5;
+  box-shadow: 2px 2px 0 rgba(9, 23, 61, 0.65);
+}
+
+/* Overhead purple-blue 3-screen CRT monitor box (direct nod to photo!) */
+.crt-monitor-box {
+  background: #36347a;
+  border: 2px solid #18163b;
+  box-shadow: 0 4px 0 rgba(9, 23, 61, 0.55);
+}
+
+.crt-mini-screen {
+  background: radial-gradient(circle at 38% 35%, #2f3b52 0%, #131722 72%, #07080d 100%);
+  border: 1.5px solid #0e101c;
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Deep recessed retail shelf bay with top overhang shadow */
+.shelf-interior {
+  position: relative;
+  background:
+    linear-gradient(180deg, #050404 0%, #0d0b0a 28%, #151210 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+  box-shadow:
+    inset 0 18px 26px rgba(0, 0, 0, 0.85),
+    inset 6px 0 12px rgba(0, 0, 0, 0.55),
+    inset -6px 0 12px rgba(0, 0, 0, 0.55);
+}
+
+.vhs-shelf-shadow-mask {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.18) 55%,
+    transparent 100%
+  );
+}
+
+/* Thick matte-black physical shelf plank underneath every row of VHS tapes */
+.shelf-ledge {
+  background: linear-gradient(180deg, #332d29 0%, #1c1816 28%, #100e0d 100%);
+  border-top: 2px solid #4d453f;
+  border-bottom: 3px solid #060505;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Molded dark plastic cassette top edge */
+.vhs-top-lip {
+  height: 7px;
+  background: linear-gradient(180deg, #383330 0%, #181514 60%, #090807 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Vertical top-to-bottom US VHS spine typography */
+.vhs-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Selectable vertical VHS slipcase/clamshell spine standing upright on a Blockbuster shelf */
+.vhs-tape-spine {
+  border: 1.5px solid #090807;
+  box-shadow:
+    inset 3px 0 0 rgba(255, 255, 255, 0.22),
+    inset -4px 0 6px rgba(0, 0, 0, 0.42),
+    2px 0 5px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.vhs-tape-spine:hover {
+  transform: translateY(-14px);
+  z-index: 20;
+  filter: brightness(1.08);
+  box-shadow:
+    inset 3px 0 0 rgba(255, 255, 255, 0.3),
+    inset -4px 0 6px rgba(0, 0, 0, 0.35),
+    0 14px 22px rgba(0, 0, 0, 0.78);
+}
+
+.vhs-tape-pulled {
+  transform: translateY(-20px) rotate(-1.6deg);
+  z-index: 25;
+  box-shadow:
+    0 0 0 2.5px #ffd000,
+    0 18px 26px rgba(0, 0, 0, 0.85);
+}
+
+.vhs-tape-pulled:hover {
+  transform: translateY(-24px) rotate(-1deg);
+}
+
+/* Decorative muted background VHS filler tapes framing each shelf */
+.vhs-filler-tape {
+  border: 1px solid rgba(0, 0, 0, 0.78);
+  box-shadow:
+    inset 2px 0 0 rgba(255, 255, 255, 0.16),
+    inset -3px 0 5px rgba(0, 0, 0, 0.5),
+    2px 0 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Slight VHS plastic wrap diagonal glint */
+.vhs-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 22%,
+    transparent 38%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.08) 88%,
+    transparent 100%
+  );
+}
+
+/* Bold condensed store aisle sign typography */
+.store-sign-text {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Retro yellow/navy scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #0d2b6b;
+  border-left: 1px solid #09173d;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffd000;
+  border: 2px solid #09173d;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffe04d;
+}
+
+@keyframes curtainReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trackingBars {
+  0% {
+    transform: translateX(-55%);
+  }
+  50% {
+    transform: translateX(55%);
+  }
+  100% {
+    transform: translateX(-55%);
+  }
+}
+
+.animate-curtain {
+  animation: curtainReveal 0.32s ease-out forwards;
+}
+
+.animate-scan {
+  animation: trackingBars 1.4s ease-in-out infinite;
+}

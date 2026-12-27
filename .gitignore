@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env
+.env*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+pipeline/raw_data/
+pipeline/.cache/
+
+# OS / Misc
+.DS_Store
+*.log
